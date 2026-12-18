@@ -156,6 +156,11 @@
             </form>
             
             <p class="text-[10px] text-center text-slate-500 font-medium">Secured connection. Authorized TradeDesk members only.</p>
+
+            <!-- WhatsApp Channel Join Button -->
+            <a href="https://whatsapp.com/channel/0029VbCzdJg8KMqfHLiFLa0d" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3 rounded-xl transition-all duration-300 shadow-lg cursor-pointer text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Join WhatsApp Channel
+            </a>
         </div>
     </div>
 
@@ -257,61 +262,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- PHASE 1: TRADING TOOLS (ADDED; EXISTING DASHBOARD SECTIONS UNCHANGED) -->
-            <section id="tradingToolsLauncher" class="glass-card p-5 rounded-3xl">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div>
-                        <h3 class="text-base font-black text-white"><i class="fa-solid fa-screwdriver-wrench text-emerald-400 mr-2"></i>Trading Tools</h3>
-                        <p class="text-xs text-slate-400 mt-1">Risk planning aur options premium ko educational model se samjhein.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="toggleTradingTool('riskToolPanel')" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold transition"><i class="fa-solid fa-shield-halved mr-2"></i>Risk Calculator</button>
-                        <button type="button" onclick="toggleTradingTool('optionsToolPanel')" class="px-4 py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-extrabold transition"><i class="fa-solid fa-calculator mr-2"></i>Options Simulator</button>
-                    </div>
-                </div>
-            </section>
-
-            <section id="riskToolPanel" class="hidden glass-card p-5 md:p-7 rounded-3xl">
-                <div class="flex items-start justify-between gap-3 mb-5">
-                    <div><h3 class="text-lg font-black text-white"> <i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i>Risk Management Calculator</h3><p class="text-xs text-slate-400 mt-1">Trade se pehle risk budget, quantity aur target estimate karein.</p></div>
-                    <button type="button" onclick="toggleTradingTool('riskToolPanel')" class="text-slate-400 hover:text-white" aria-label="Close risk calculator"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <label class="text-xs text-slate-300 font-semibold">Available Capital (₹)<input id="riskCapital" type="number" min="0" step="any" value="10000" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-emerald-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Risk per Trade (%)<input id="riskPercent" type="number" min="0.01" max="100" step="any" value="1" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-emerald-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Entry Price (₹)<input id="riskEntry" type="number" min="0" step="any" placeholder="e.g. 120" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-emerald-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Stop-Loss Price (₹)<input id="riskStop" type="number" min="0" step="any" placeholder="e.g. 100" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-emerald-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Target Price (₹) – optional<input id="riskTarget" type="number" min="0" step="any" placeholder="e.g. 160" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-emerald-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Units per Lot<input id="riskLotSize" type="number" min="1" step="1" value="1" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-emerald-500"></label>
-                </div>
-                <div class="flex flex-wrap gap-3 mt-5"><button type="button" onclick="calculateTradeRisk()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black">Calculate Position Size</button><button type="button" onclick="resetRiskCalculator()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Reset</button></div>
-                <div id="riskResult" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3" aria-live="polite"></div>
-                <p id="riskError" class="hidden text-xs text-rose-400 mt-3" role="alert"></p>
-                <p class="text-[10px] text-slate-500 mt-4">Calculation is indicative only. Brokerage, taxes, slippage, liquidity and gap risk are not included. Quantity is rounded down to complete lots.</p>
-            </section>
-
-            <section id="optionsToolPanel" class="hidden glass-card p-5 md:p-7 rounded-3xl">
-                <div class="flex items-start justify-between gap-3 mb-5">
-                    <div><h3 class="text-lg font-black text-white"><i class="fa-solid fa-calculator text-indigo-400 mr-2"></i>Options Premium Simulator</h3><p class="text-xs text-slate-400 mt-1">Black–Scholes based theoretical estimate; expiry par premium intrinsic value tak aa jata hai.</p></div>
-                    <button type="button" onclick="toggleTradingTool('optionsToolPanel')" class="text-slate-400 hover:text-white" aria-label="Close options simulator"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <label class="text-xs text-slate-300 font-semibold">Option Type<select id="optType" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"><option value="call">CE (Call)</option><option value="put">PE (Put)</option></select></label>
-                    <label class="text-xs text-slate-300 font-semibold">Underlying Spot (₹)<input id="optSpot" type="number" min="0.01" step="any" placeholder="Current index / stock price" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Strike Price (₹)<input id="optStrike" type="number" min="0.01" step="any" placeholder="Strike price" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Implied Volatility – IV (%)<input id="optIV" type="number" min="0.01" max="500" step="any" value="15" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Days Remaining to Expiry<input id="optDays" type="number" min="0" max="3650" step="1" value="7" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Risk-free Rate (%)<input id="optRate" type="number" min="0" max="30" step="any" value="6.5" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Current Market Premium (₹)<input id="optCurrentPremium" type="number" min="0" step="any" placeholder="Optional: premium paid / LTP" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Lot Size (units)<input id="optLotSize" type="number" min="1" step="1" value="1" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                    <label class="text-xs text-slate-300 font-semibold">Number of Lots<input id="optLots" type="number" min="1" step="1" value="1" class="mt-1.5 w-full bg-slate-950/80 border border-slate-700 rounded-xl px-3 py-3 text-sm text-white outline-none focus:border-indigo-500"></label>
-                </div>
-                <div class="flex flex-wrap gap-3 mt-5"><button type="button" onclick="calculateOptionPremium()" class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-black">Simulate Premium</button><button type="button" onclick="resetOptionsSimulator()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Reset</button></div>
-                <div id="optionsResult" class="hidden mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3" aria-live="polite"></div>
-                <p id="optionsError" class="hidden text-xs text-rose-400 mt-3" role="alert"></p>
-                <div class="mt-4 p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 text-[10px] leading-relaxed text-amber-200/80">Important: Yeh educational theoretical model hai, NSE ka live option-chain quote nahi. Actual premium par IV smile/skew, bid-ask spread, dividends, liquidity, event risk aur market demand ka asar hota hai. Expiry par theoretical value = intrinsic value; OTM option zero ho sakta hai, lekin har option ka premium expiry se pehle linear tareeke se decay nahi hota.</div>
-            </section>
 
             <!-- TODAY'S TRADE SETUP CONTAINER -->
             <div id="todaysTradeContainer" class="glass-card glowing-gold p-6 rounded-3xl relative overflow-hidden shadow-2xl transition-all duration-300">
@@ -1744,139 +1694,6 @@
                 renderRequestsList();
                 showToast(`Request marked as ${status}`);
             }
-        }
-
-
-        // PHASE 1 TRADING TOOLS: isolated helpers; existing dashboard logic is untouched.
-        function toggleTradingTool(panelId) {
-            const panel = document.getElementById(panelId);
-            if (!panel) return;
-            const wasHidden = panel.classList.contains('hidden');
-            document.getElementById('riskToolPanel').classList.add('hidden');
-            document.getElementById('optionsToolPanel').classList.add('hidden');
-            if (wasHidden) {
-                panel.classList.remove('hidden');
-                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
-        function toolNumber(id) {
-            const el = document.getElementById(id);
-            if (!el || el.value.trim() === '') return null;
-            const n = Number(el.value);
-            return Number.isFinite(n) ? n : null;
-        }
-
-        function showToolError(id, message) {
-            const el = document.getElementById(id);
-            el.textContent = message;
-            el.classList.remove('hidden');
-        }
-
-        function resultTile(label, value, tone = 'text-white') {
-            return `<div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4"><p class="text-[10px] text-slate-500 uppercase tracking-wider font-bold">${label}</p><p class="text-lg md:text-xl font-black ${tone} mt-2">${value}</p></div>`;
-        }
-
-        function inr(value) {
-            return '₹' + Number(value).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        }
-
-        function calculateTradeRisk() {
-            const error = document.getElementById('riskError');
-            const result = document.getElementById('riskResult');
-            error.classList.add('hidden'); result.classList.add('hidden');
-            const capital = toolNumber('riskCapital'), pct = toolNumber('riskPercent');
-            const entry = toolNumber('riskEntry'), stop = toolNumber('riskStop');
-            const target = toolNumber('riskTarget'), lot = toolNumber('riskLotSize');
-            if ([capital, pct, entry, stop, lot].some(v => v === null) || capital <= 0 || pct <= 0 || pct > 100 || entry <= 0 || stop < 0 || lot < 1 || !Number.isInteger(lot)) {
-                showToolError('riskError', 'Please valid capital, risk %, entry, stop-loss aur whole-number lot size enter karein.'); return;
-            }
-            const perUnit = Math.abs(entry - stop);
-            if (perUnit <= 0) { showToolError('riskError', 'Entry aur Stop-Loss alag hone chahiye.'); return; }
-            const riskBudget = capital * pct / 100;
-            const rawUnits = Math.floor(riskBudget / perUnit);
-            const units = Math.floor(rawUnits / lot) * lot;
-            const lots = units / lot;
-            const actualRisk = units * perUnit;
-            const exposure = units * entry;
-            let tiles = [
-                resultTile('Risk Budget', inr(riskBudget), 'text-amber-300'),
-                resultTile('Suggested Quantity', units.toLocaleString('en-IN') + ' units', 'text-emerald-300'),
-                resultTile('Number of Lots', lots.toLocaleString('en-IN') + ' lots'),
-                resultTile('Estimated SL Loss', inr(actualRisk), 'text-rose-300'),
-                resultTile('Approx. Position Value', inr(exposure)),
-                resultTile('Risk Used', (capital ? (actualRisk / capital * 100).toFixed(2) : '0.00') + '% of capital')
-            ];
-            if (target !== null && target >= 0) {
-                const reward = Math.abs(target - entry) * units;
-                const rr = reward / actualRisk;
-                tiles.push(resultTile('Target P&L (before costs)', inr(reward), 'text-emerald-300'));
-                tiles.push(resultTile('Reward : Risk', '1 : ' + (rr || 0).toFixed(2), 'text-indigo-300'));
-            }
-            result.innerHTML = tiles.join(''); result.classList.remove('hidden');
-        }
-
-        function resetRiskCalculator() {
-            ['riskCapital','riskPercent','riskEntry','riskStop','riskTarget','riskLotSize'].forEach((id, i) => document.getElementById(id).value = ['10000','1','','','','1'][i]);
-            document.getElementById('riskResult').classList.add('hidden');
-            document.getElementById('riskError').classList.add('hidden');
-        }
-
-        // Standard normal CDF approximation for the Black-Scholes theoretical model.
-        function normalCDF(x) {
-            const a1=0.319381530, a2=-0.356563782, a3=1.781477937, a4=-1.821255978, a5=1.330274429;
-            const k = 1 / (1 + 0.2316419 * Math.abs(x));
-            const poly = ((((a5*k+a4)*k+a3)*k+a2)*k+a1)*k;
-            const approx = 1 - (1 / Math.sqrt(2*Math.PI)) * Math.exp(-0.5*x*x) * poly;
-            return x >= 0 ? approx : 1 - approx;
-        }
-
-        function blackScholes(type, spot, strike, ivPct, days, ratePct) {
-            const intrinsic = type === 'call' ? Math.max(spot-strike, 0) : Math.max(strike-spot, 0);
-            if (days <= 0) return { premium: intrinsic, intrinsic, timeValue: 0 };
-            const t = days / 365, sigma = ivPct / 100, r = ratePct / 100;
-            const d1 = (Math.log(spot/strike) + (r + 0.5*sigma*sigma)*t) / (sigma*Math.sqrt(t));
-            const d2 = d1 - sigma*Math.sqrt(t);
-            const premium = type === 'call'
-                ? spot*normalCDF(d1) - strike*Math.exp(-r*t)*normalCDF(d2)
-                : strike*Math.exp(-r*t)*normalCDF(-d2) - spot*normalCDF(-d1);
-            return { premium: Math.max(0, premium), intrinsic, timeValue: Math.max(0, premium-intrinsic) };
-        }
-
-        function calculateOptionPremium() {
-            const error = document.getElementById('optionsError');
-            const result = document.getElementById('optionsResult');
-            error.classList.add('hidden'); result.classList.add('hidden');
-            const type = document.getElementById('optType').value;
-            const spot=toolNumber('optSpot'), strike=toolNumber('optStrike'), iv=toolNumber('optIV');
-            const days=toolNumber('optDays'), rate=toolNumber('optRate');
-            const current=toolNumber('optCurrentPremium'), lot=toolNumber('optLotSize'), lots=toolNumber('optLots');
-            if ([spot,strike,iv,days,rate,lot,lots].some(v => v === null) || spot <= 0 || strike <= 0 || iv <= 0 || iv > 500 || days < 0 || days > 3650 || rate < 0 || rate > 30 || lot < 1 || lots < 1 || !Number.isInteger(lot) || !Number.isInteger(lots) || (current !== null && current < 0)) {
-                showToolError('optionsError', 'Please valid spot, strike, IV, days, rate, lot size aur lots enter karein.'); return;
-            }
-            const model = blackScholes(type, spot, strike, iv, days, rate);
-            const qty = lot * lots;
-            const tiles = [
-                resultTile('Theoretical Premium / Unit', inr(model.premium), 'text-indigo-300'),
-                resultTile('Intrinsic Value', inr(model.intrinsic), 'text-emerald-300'),
-                resultTile('Estimated Time Value', inr(model.timeValue), 'text-amber-300'),
-                resultTile('Model Value / Lot', inr(model.premium * lot)),
-                resultTile('Model Value / Total Qty', inr(model.premium * qty)),
-                resultTile('Expiry Value / Unit', inr(days === 0 ? model.intrinsic : (type === 'call' ? Math.max(spot-strike,0) : Math.max(strike-spot,0))))
-            ];
-            if (current !== null) {
-                const pnl = (model.premium-current)*qty;
-                tiles.push(resultTile('Model P&L vs Current Premium', (pnl >= 0 ? '+' : '−') + inr(Math.abs(pnl)), pnl >= 0 ? 'text-emerald-300' : 'text-rose-300'));
-                tiles.push(resultTile('Current Premium Cost', inr(current*qty)));
-            }
-            result.innerHTML = tiles.join(''); result.classList.remove('hidden');
-        }
-
-        function resetOptionsSimulator() {
-            const defaults = {optType:'call',optSpot:'',optStrike:'',optIV:'15',optDays:'7',optRate:'6.5',optCurrentPremium:'',optLotSize:'1',optLots:'1'};
-            Object.entries(defaults).forEach(([id,value]) => document.getElementById(id).value = value);
-            document.getElementById('optionsResult').classList.add('hidden');
-            document.getElementById('optionsError').classList.add('hidden');
         }
     </script>
 </body>
