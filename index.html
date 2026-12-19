@@ -156,11 +156,6 @@
             </form>
             
             <p class="text-[10px] text-center text-slate-500 font-medium">Secured connection. Authorized TradeDesk members only.</p>
-
-            <!-- WhatsApp Channel Join Button -->
-            <a href="https://whatsapp.com/channel/0029VbCzdJg8KMqfHLiFLa0d" target="_blank" rel="noopener noreferrer" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-3 rounded-xl transition-all duration-300 shadow-lg cursor-pointer text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-lg"></i> Join WhatsApp Channel
-            </a>
         </div>
     </div>
 
@@ -328,6 +323,58 @@
                     </div>
                 </div>
             </div>
+
+            <!-- TRADING LEARNING CENTRE: DAILY LESSONS & CORE CONCEPTS -->
+            <section id="tradingLearningCentre" class="glass-card glowing-border p-6 rounded-3xl relative overflow-hidden shadow-2xl">
+                <div class="absolute top-0 right-0 w-56 h-56 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="relative">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-6 border-b border-slate-800/60 pb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="h-11 w-11 bg-indigo-500/10 border border-indigo-500/25 rounded-2xl flex items-center justify-center text-indigo-400">
+                                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-black text-white">Trading Learning Centre</h3>
+                                <p class="text-[11px] text-slate-400 font-medium">Daily lessons • Candlestick patterns • Psychology • Risk management</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-[10px] font-bold uppercase tracking-wider text-indigo-300">Learning Hub</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-5">
+                        <button type="button" id="tlcTabDaily" onclick="showTlcLesson('daily')" class="tlc-topic-btn text-left p-4 rounded-2xl border border-indigo-400/40 bg-indigo-500/15 transition hover:bg-indigo-500/20">
+                            <span class="flex items-center gap-2 text-indigo-300 text-xs font-extrabold"><i class="fa-solid fa-calendar-day"></i> Daily Trading Lesson</span>
+                            <span class="block text-[10px] text-slate-400 mt-2">Roz ek practical concept seekhein</span>
+                        </button>
+                        <button type="button" id="tlcTabCandles" onclick="showTlcLesson('candles')" class="tlc-topic-btn text-left p-4 rounded-2xl border border-slate-800 bg-slate-950/50 transition hover:border-amber-500/40">
+                            <span class="flex items-center gap-2 text-amber-300 text-xs font-extrabold"><i class="fa-solid fa-chart-column"></i> Candlestick Patterns</span>
+                            <span class="block text-[10px] text-slate-400 mt-2">Candle structure aur signals samjhein</span>
+                        </button>
+                        <button type="button" id="tlcTabPsychology" onclick="showTlcLesson('psychology')" class="tlc-topic-btn text-left p-4 rounded-2xl border border-slate-800 bg-slate-950/50 transition hover:border-purple-500/40">
+                            <span class="flex items-center gap-2 text-purple-300 text-xs font-extrabold"><i class="fa-solid fa-brain"></i> Trading Psychology</span>
+                            <span class="block text-[10px] text-slate-400 mt-2">Discipline, patience aur emotions</span>
+                        </button>
+                        <button type="button" id="tlcTabRisk" onclick="showTlcLesson('risk')" class="tlc-topic-btn text-left p-4 rounded-2xl border border-slate-800 bg-slate-950/50 transition hover:border-rose-500/40">
+                            <span class="flex items-center gap-2 text-rose-300 text-xs font-extrabold"><i class="fa-solid fa-shield-halved"></i> Risk Management Lessons</span>
+                            <span class="block text-[10px] text-slate-400 mt-2">Capital protection aur position sizing</span>
+                        </button>
+                    </div>
+
+                    <div id="tlcLessonContent" class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 md:p-6" aria-live="polite">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-[10px] uppercase tracking-widest font-extrabold text-indigo-300">Today's lesson · Lesson 01</span>
+                            <span class="text-[10px] text-slate-500">Beginner level</span>
+                        </div>
+                        <h4 class="text-lg font-black text-white mb-2">Trading se pehle apna risk tay karein</h4>
+                        <p class="text-xs leading-relaxed text-slate-300">Trade enter karne se pehle decide karein ki agar trade galat gaya to maximum kitna loss accept karenge. Entry ke baad stop-loss ko apne hisaab se door karna risk ko badha sakta hai.</p>
+                        <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Lesson takeaway</p><p class="text-xs text-slate-200">Pehle risk define karein, phir quantity aur entry decide karein.</p></div>
+                            <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">Practice task</p><p class="text-xs text-slate-200">Apne next paper trade mein entry, stop-loss aur planned loss likhkar hi trade simulate karein.</p></div>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 leading-relaxed mt-4"><i class="fa-solid fa-circle-info text-indigo-400 mr-1"></i> Ye section educational purpose ke liye hai. Candlestick patterns ya indicators guaranteed signals nahi hote. Real trading se pehle paper trading aur risk control ka practice karein.</p>
+                </div>
+            </section>
 
             <!-- KPI Cards Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -1192,6 +1239,61 @@
                 startingCapital: startingCapitalPool,
                 currentCapital: computedCapital
             };
+        }
+
+        // Trading Learning Centre: topic-based educational lessons.
+        const tlcLessons = {
+            daily: {
+                tag: 'Daily Trading Lesson · Lesson 01', level: 'Beginner level',
+                title: 'Trading se pehle apna risk tay karein',
+                body: 'Trade enter karne se pehle decide karein ki agar trade galat gaya to maximum kitna loss accept karenge. Entry ke baad stop-loss ko apne hisaab se door karna risk ko badha sakta hai.',
+                takeaway: 'Pehle risk define karein, phir quantity aur entry decide karein.',
+                practice: 'Apne next paper trade mein entry, stop-loss aur planned loss likhkar hi trade simulate karein.'
+            },
+            candles: {
+                tag: 'Candlestick Patterns · Lesson 01', level: 'Beginner level',
+                title: 'Candlestick ke 4 basic parts samjhein',
+                body: 'Har candle Open, High, Low aur Close (OHLC) dikhati hai. Body open aur close ke beech ka range batati hai; wick/shadow us period ka high aur low dikhati hai. Green candle ka close open se upar aur red candle ka close open se neeche hota hai.',
+                takeaway: 'Sirf candle ka naam dekhkar trade na lein. Pattern ki location, trend aur volume bhi dekhein.',
+                practice: 'Chart par 10 candles mark karein aur har candle ka OHLC aur body/wick identify karein.'
+            },
+            psychology: {
+                tag: 'Trading Psychology · Lesson 01', level: 'Mindset practice',
+                title: 'FOMO aur revenge trading se bachein',
+                body: 'Missed move ke peeche bhaagna (FOMO) aur loss ke turant baad use recover karne ke liye impulsive trade lena (revenge trading) decision quality ko kharab kar sakta hai. Pre-defined setup na ho to trade skip karna bhi ek valid decision hai.',
+                takeaway: 'Aapka kaam har move pakadna nahi, sirf apne rules wale setups lena hai.',
+                practice: 'Aaj ke paper-trading journal mein likhein: kya setup tha, kya emotion feel hua, aur kya aapne rules follow kiye.'
+            },
+            risk: {
+                tag: 'Risk Management · Lesson 01', level: 'Capital protection',
+                title: 'Position size ko stop-loss se jodein',
+                body: 'Quantity decide karne se pehle entry aur stop-loss ka difference nikalein. Planned rupee risk ko per-unit risk se divide karke quantity ka estimate milta hai. Brokerage, slippage aur lot-size constraints ko bhi dhyan mein rakhein.',
+                takeaway: 'Quantity ko profit ke sapne se nahi, pehle se tay kiye gaye risk se decide karein.',
+                practice: 'Ek hypothetical trade ke liye entry ₹100, stop-loss ₹96 aur planned risk ₹200 maan kar quantity calculate karein. (Illustration only.)'
+            }
+        };
+
+        function showTlcLesson(topic) {
+            const lesson = tlcLessons[topic] || tlcLessons.daily;
+            const content = document.getElementById('tlcLessonContent');
+            content.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="text-[10px] uppercase tracking-widest font-extrabold text-indigo-300">${lesson.tag}</span>
+                    <span class="text-[10px] text-slate-500">${lesson.level}</span>
+                </div>
+                <h4 class="text-lg font-black text-white mb-2">${lesson.title}</h4>
+                <p class="text-xs leading-relaxed text-slate-300">${lesson.body}</p>
+                <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">Lesson takeaway</p><p class="text-xs text-slate-200">${lesson.takeaway}</p></div>
+                    <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">Practice task</p><p class="text-xs text-slate-200">${lesson.practice}</p></div>
+                </div>`;
+            const ids = {daily:'tlcTabDaily', candles:'tlcTabCandles', psychology:'tlcTabPsychology', risk:'tlcTabRisk'};
+            Object.entries(ids).forEach(([key, id]) => {
+                const button = document.getElementById(id);
+                const active = key === topic;
+                button.className = `tlc-topic-btn text-left p-4 rounded-2xl border transition ${active ? 'border-indigo-400/40 bg-indigo-500/15' : 'border-slate-800 bg-slate-950/50 hover:border-indigo-500/40'}`;
+                button.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
         }
 
         function renderDashboard(data) {
